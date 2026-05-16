@@ -1,3 +1,4 @@
+
 import { Canvas } from "@react-three/fiber";
 import { Environment, PerspectiveCamera } from "@react-three/drei";
 import { EffectComposer, DepthOfField, Bloom, Vignette } from "@react-three/postprocessing";
@@ -28,6 +29,7 @@ interface MockupSceneProps {
 	background: string | null;
 	depthOfField: boolean;
 	bloom: boolean;
+	canvasRef?: { current: HTMLCanvasElement | null };
 }
 
 export function MockupScene({
@@ -39,12 +41,16 @@ export function MockupScene({
 	background,
 	depthOfField,
 	bloom,
+	canvasRef,
 }: MockupSceneProps) {
 	return (
 		<Canvas
 			gl={{ antialias: true, preserveDrawingBuffer: true }}
 			dpr={[1, 2]}
 			style={{ width: "100%", height: "100%" }}
+			onCreated={({ gl }) => {
+				if (canvasRef) canvasRef.current = gl.domElement;
+			}}
 		>
 			{/* Camera at default position — CameraRig overrides via lerp */}
 			<PerspectiveCamera makeDefault position={[0, 0, 5]} fov={45} />
